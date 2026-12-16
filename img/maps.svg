@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="pinClip">
+      <path d="M64 12 C40.8 12 22 30.8 22 54 C22 72.4 36.8 89.2 52.2 104.2 C58.6 110.4 61.8 115.6 64 120 C66.2 115.6 69.4 110.4 75.8 104.2 C91.2 89.2 106 72.4 106 54 C106 30.8 87.2 12 64 12 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pinClip)">
+    <!-- Azul direita/topo -->
+    <polygon points="64,54 112,10 112,72" fill="#4285F4"/>
+    <!-- Vermelho topo/esquerda -->
+    <polygon points="16,10 112,10 64,54 16,42" fill="#EA4335"/>
+    <!-- Amarelo esquerda/meio -->
+    <polygon points="16,42 64,54 38,94 16,94" fill="#FBBC04"/>
+    <!-- Verde baixo/direita -->
+    <polygon points="64,54 112,72 112,124 38,124 38,94" fill="#34A853"/>
+    <!-- Azul detalhe centro-esquerdo para fechar o arco superior -->
+    <polygon points="64,10 112,10 112,48 64,54" fill="#1A73E8" opacity="0.25"/>
+  </g>
+  <!-- Miolo branco do pino -->
+  <circle cx="64" cy="53" r="15.5" fill="#FFFFFF"/>
+</svg>

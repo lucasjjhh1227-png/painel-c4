@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wzGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5CE1FF"/>
+      <stop offset="100%" stop-color="#19B5FE"/>
+    </linearGradient>
+  </defs>
+  <!-- Rodinhas -->
+  <circle cx="46" cy="102" r="10.5" fill="#18222D" stroke="#0D131A" stroke-width="2.5"/>
+  <circle cx="46" cy="102" r="4.2" fill="#D9E6F2"/>
+  <circle cx="86" cy="102" r="10.5" fill="#18222D" stroke="#0D131A" stroke-width="2.5"/>
+  <circle cx="86" cy="102" r="4.2" fill="#D9E6F2"/>
+  <!-- Corpo do Waze -->
+  <path fill="url(#wzGrad)" stroke="#0F1B26" stroke-width="4.5" stroke-linejoin="round"
+        d="M68 20 C42 20, 24 38, 24 62 C24 68, 25 73, 27 77 C24 81, 18 84, 13 84 C16 91, 26 95, 38 95 L86 95 C103 95, 114 82, 114 60 C114 36, 95 20, 68 20 Z"/>
+  <!-- Olhos e sorriso -->
+  <circle cx="56" cy="52" r="5.5" fill="#0F1B26"/>
+  <circle cx="82" cy="52" r="5.5" fill="#0F1B26"/>
+  <circle cx="54.2" cy="50.2" r="1.6" fill="#FFFFFF"/>
+  <circle cx="80.2" cy="50.2" r="1.6" fill="#FFFFFF"/>
+  <path d="M51 67 C57 77, 79 77, 86 67" fill="none" stroke="#0F1B26" stroke-width="4.8" stroke-linecap="round"/>
+</svg>

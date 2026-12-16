@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Painel do Carro</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carro">
+<meta name="theme-color" content="#090a0e">
+<link rel="apple-touch-icon" href="icon-180.png?v=9">
+<link rel="manifest" href="manifest.webmanifest?v=9">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<main class="painel">
+  <section class="botoes botoes-esq" aria-label="Navegação e mídia">
+    <button class="app" data-app="gmaps">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/maps.svg?v=9" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">Google Maps</span>
+    </button>
+    <button class="app" data-app="radar">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/radar.png" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">Radar</span>
+    </button>
+    <button class="app" data-app="youtube">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/video.svg?v=9" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">YouTube</span>
+    </button>
+  </section>
+
+  <section class="info" aria-label="Informações de condução">
+    <div class="topo">
+      <div class="chips">
+        <span id="rede" class="chip">…</span>
+        <span id="gps" class="chip">GPS…</span>
+      </div>
+      <button id="abrirAjustes" class="engrenagem" aria-label="Ajustes">
+        <img src="img/ajustes.png" alt="" aria-hidden="true">
+      </button>
+    </div>
+
+    <div class="cluster-corpo">
+      <div class="relogio-bloco">
+        <div id="hora" class="hora">--:--</div>
+        <div id="data" class="data"></div>
+      </div>
+
+      <div class="velocimetro" aria-label="Velocímetro">
+        <svg class="vel-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradVel" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#991b1b"/>
+              <stop offset="55%" stop-color="#e11d2e"/>
+              <stop offset="100%" stop-color="#ff4d5a"/>
+            </linearGradient>
+          </defs>
+          <!-- Anel externo sutil -->
+          <circle class="vel-anel-ext" cx="110" cy="110" r="103" fill="none"/>
+          <!-- Marcações radiais (0 a 160 km/h em 250 graus) -->
+          <g class="vel-marcas">
+            <line x1="110" y1="28" x2="110" y2="36" transform="rotate(-125 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="34" transform="rotate(-100 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="36" transform="rotate(-75 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="34" transform="rotate(-50 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="36" transform="rotate(-25 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="36" transform="rotate(0 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="34" transform="rotate(25 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="36" transform="rotate(50 110 110)"/>
+            <line x1="110" y1="28" x2="110" y2="34" transform="rotate(75 110 110)"/>
+            <line class="vel-marca-vermelha" x1="110" y1="28" x2="110" y2="36" transform="rotate(100 110 110)"/>
+            <line class="vel-marca-vermelha" x1="110" y1="28" x2="110" y2="36" transform="rotate(125 110 110)"/>
+          </g>
+          <!-- Trilho de fundo do arco (250 deg de 360 = 401.43 / 578.05) -->
+          <circle class="vel-trilho" cx="110" cy="110" r="92" fill="none"
+                  stroke-dasharray="401.43 578.05" transform="rotate(145 110 110)"/>
+          <!-- Brilho suave do arco ativo -->
+          <circle id="arcoBrilho" class="vel-brilho" cx="110" cy="110" r="92" fill="none"
+                  stroke-dasharray="401.43 578.05" stroke-dashoffset="394" transform="rotate(145 110 110)"/>
+          <!-- Arco principal vermelho -->
+          <circle id="arcoVelocidade" class="vel-arco" cx="110" cy="110" r="92" fill="none"
+                  stroke="url(#gradVel)" stroke-dasharray="401.43 578.05" stroke-dashoffset="394"
+                  transform="rotate(145 110 110)"/>
+        </svg>
+        <div class="vel-centro">
+          <div id="velocidade" class="velocidade">--</div>
+          <div class="unidade">KM/H</div>
+        </div>
+        <div class="vel-escala" aria-hidden="true">
+          <span>0</span>
+          <span>160</span>
+        </div>
+      </div>
+
+      <div class="carro-box" aria-label="Citroën C4">
+        <div class="carro-palco">
+          <img class="carro-img" src="img/carro.png?v=9" alt="Citroën C4 vermelho">
+          <div class="carro-luz" aria-hidden="true"></div>
+        </div>
+        <div class="carro-legenda">
+          <span class="carro-ponto" aria-hidden="true"></span>
+          <span>CITROËN C4</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="botoes botoes-dir" aria-label="Atalhos e música">
+    <button class="app" data-app="waze">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/waze.svg?v=9" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">Waze</span>
+    </button>
+    <button class="app" data-app="spotify">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/musica.svg?v=9" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">Spotify</span>
+    </button>
+    <button class="app" data-app="casa">
+      <span class="app-icone-wrap">
+        <img class="app-icone" src="img/casa.png" alt="" aria-hidden="true">
+      </span>
+      <span class="app-nome">Ir pra casa</span>
+    </button>
+  </section>
+</main>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<dialog id="ajustes" class="ajustes">
+  <form method="dialog">
+    <div class="ajustes-topo">
+      <h2 tabindex="-1" autofocus>Ajustes</h2>
+      <span class="ajustes-tag">Citroën C4</span>
+    </div>
+    <label>Endereço de casa
+      <input id="enderecoCasa" type="text" autocomplete="street-address" placeholder="Rua, número, cidade (ou latitude, longitude)">
+    </label>
+    <label>Abrir "Ir pra casa" no
+      <select id="mapaCasa">
+        <option value="gmaps">Google Maps</option>
+        <option value="waze">Waze</option>
+      </select>
+    </label>
+    <label class="linha">
+      <input id="falar" type="checkbox"> Falar os avisos em voz alta
+    </label>
+    <label class="linha">
+      <input id="radarAtalho" type="checkbox"> Abrir Radar pelo Atalho "Radarbot"
+    </label>
+    <p class="nota">Isso fica salvo só neste iPad. Se o botão Radar não abrir direto, crie um Atalho chamado "Radarbot" (ação Abrir App) e marque a opção acima.</p>
+
+    <h3>Instalar os apps</h3>
+    <div class="loja">
+      <button type="button" data-loja="585027354">Google Maps</button>
+      <button type="button" data-loja="1099797635">Radarbot</button>
+      <button type="button" data-loja="324684580">Spotify</button>
+      <button type="button" data-loja="323229106">Waze</button>
+      <button type="button" data-loja="544007664">YouTube</button>
+    </div>
+
+    <h3>Mapa sem internet</h3>
+    <label>Cidade
+      <input id="cidadeMapa" type="text" placeholder="Ex.: Porto Alegre, RS">
+    </label>
+    <button type="button" id="baixarMapa" class="secundario">Abrir a cidade no Google Maps</button>
+    <p class="nota">No Google Maps, toque no nome da cidade, depois em "Mais" e "Baixar mapa off-line".</p>
+
+    <div class="acoes">
+      <button type="button" id="atualizarPainel" class="secundario-peq">Atualizar painel</button>
+      <button value="salvar" class="salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js?v=9"></script>
+</body>
+</html>
